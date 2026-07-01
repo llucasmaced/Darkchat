@@ -16,8 +16,10 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         registry.setApplicationDestinationPrefixes("/app");
     }
 
+
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/llmcd-darkchat-websocket");
+        registry.addEndpoint("/llmcd-darkchat-websocket")
+        .setAllowedOriginPatterns("http://localhost:4200");
     }
 }
